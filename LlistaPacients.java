@@ -73,9 +73,6 @@ public class LlistaPacients implements Serializable {
      * @return True si s'ha trobat el pacient, False si no.
      */
     public Pacient cercarPerCodi(String codi) {
-        if (codi == null) {
-            return null;
-        }
         int i = 0;
         boolean trobat = false;
         while (i < numElements && !trobat) {
@@ -85,7 +82,11 @@ public class LlistaPacients implements Serializable {
                 i++;
             }
         }
-        return trobat;
+        if (trobat) {
+            return llista[i];
+        } else {
+            return null;
+        }
     }
 
     /**
