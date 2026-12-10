@@ -1,0 +1,11 @@
+// Format: ESPECIALITAT;CODI;NOM;EDAT;ALERGIA;CAMPS_ESPECIFICS
+Ginecologia;P01;Laura Marti;30;false;false;true
+Traumatologia;P02;Joan Puig;66;true;Brac trencat
+Cardiologia;P03;Pere Soler;50;false;22
+Altres;P04;Maria Vila;46;true;Febre alta i marejos
+Ginecologia;P05;Anna Roca;28;false;true;true
+Cardiologia;P06;Carles Pons;72;true;45
+Traumatologia;P07;Marc Ferrer;17;false;Turmell esquerre
+Altres;P08;Elena Costa;81;false;Dolor abdominal agut
+Ginecologia;P09;Sofia Vidal;34;true;true;false
+Cardiologia;P10;Jordi Serra;60;false;15
