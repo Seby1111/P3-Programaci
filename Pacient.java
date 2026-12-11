@@ -9,8 +9,7 @@ public abstract class Pacient implements Serializable {
     protected boolean alergia;
     protected double grauUrgencia;
 
-
-public Pacient(String codi, String nom, int edat, boolean alergia) {
+    public Pacient(String codi, String nom, int edat, boolean alergia) {
         this.codi = codi;
         this.nom = nom;
         this.edat = edat;
@@ -18,8 +17,7 @@ public Pacient(String codi, String nom, int edat, boolean alergia) {
         this.grauUrgencia = 0.0;
     }
 
-
-public void GrauUrgencia() {
+    public void GrauUrgencia() {
         double grau = edat / 20.0;
         if (grau > 5.0) {
             grau = 5.0;
@@ -27,13 +25,12 @@ public void GrauUrgencia() {
         this.grauUrgencia = grau;
     }
 
-public void incrementarUrgencia(double x) {
+    public void incrementarUrgencia(double x) {
         this.grauUrgencia += x;
         if (this.grauUrgencia > 5.0) {
             this.grauUrgencia = 5.0;
         }
     }
-
 
     public String getCodi() {
         return codi;
@@ -55,10 +52,10 @@ public void incrementarUrgencia(double x) {
         return grauUrgencia;
     }
 
-public String toString() {
+    public String toString() {
         return "Codi:" + codi + " Nom: " + nom + "Edat: " + edat +
-               "Al·lèrgia: " + alergia +
-               "Grau Urgència: " +grauUrgencia;
+                "Al·lèrgia: " + alergia +
+                "Grau Urgència: " + grauUrgencia;
     }
 
 }
