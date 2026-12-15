@@ -54,9 +54,9 @@ public abstract class Pacient implements Serializable {
     }
 
     public String toString() {
-        return "Codi:" + codi + " Nom: " + nom + "Edat: " + edat +
-                "Al·lèrgia: " + alergia +
-                "Grau Urgència: " + grauUrgencia;
+        return "Codi: " + codi + " | Nom: " + nom + " | Edat: " + edat +
+                " | Al·lèrgia: " + alergia +
+                " | Grau Urgència: " + grauUrgencia;
     }
 
 }

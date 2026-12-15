@@ -24,12 +24,38 @@ public class main{
             opcio = llegirEnter(teclat, "Tria una opció");
             switch (opcio) {
                 case 1:
-                        afegirNouPacient(teclat, sala);
+                    afegirNouPacient(teclat, sala);
                     break;
                 case 2:
                     asignarGrauUrgencia(teclat, sala);
                 break;
-                
+                case 3:
+                    incrementarGrauUrgTots(teclat, sala);
+                break;
+                case 4:
+                    treurePacientMesUrgent(sala);
+                break;
+                case 5:
+                    GestioFitxers.guardarSalaSerialitzada(sala, FITXER_SERIALITZAT);
+                break;
+                case 6:
+                   sala = carregarSala(sala);
+                break;
+                case 7:
+                    carregarPacientsFitxer(sala);
+                break;
+                case 8:
+                    mostrarTotsElsPacients(sala);
+                break;
+                case 9:
+                    menuConsultes(teclat, sala);
+                break;
+                case 0:
+                    System.out.println("Fins Aviat!");
+                break;
+                default:
+                    System.out.println("Opción no vàlida");
+                break;
             }
             
         } while (opcio != 0);
@@ -45,7 +71,7 @@ public class main{
     System.out.println("2. Assignar grau d'urgència (cribratge)");
     System.out.println("3. Incrementar grau d'urgència a tots");
     System.out.println("4. Treure pacient més urgent");
-    System.out.println("5. Guardar sala )");
+    System.out.println("5. Guardar sala ");
     System.out.println("6. Carregar sala");
     System.out.println("7. Carregar pacients des de fitxer de text");
     System.out.println("8. Mostrar tots els pacients");
@@ -71,6 +97,23 @@ public class main{
         }
 
     }
+    /**
+     * Llegeix un número real per teclat controlant que el format sigui vàlid.
+     *
+     * @param teclat Scanner per llegir l'entrada de l'usuari.
+     * @param missatge Text que es mostra abans de llegir el valor.
+     * @return El número enter introduït per l'usuari.
+     */
+    private static double llegirDouble(Scanner teclat, String missatge){
+        while(true){
+            System.out.println(missatge);
+            try{
+                return Double.parseDouble(teclat.nextLine().trim());
+            }catch(NumberFormatException e){
+                System.out.println("Error: Introdueix un número vàlid");
+            }
+        }
+    }
 
     /**
      * Recull les dades d'un nou pacient per teclat segons la seva especialitat
@@ -87,17 +130,14 @@ public class main{
         System.out.println("Nom: ");
         String nom = sc.nextLine();
 
-        System.out.println("Edat: ");
         int edat = llegirEnter(sc, "Edat: ");
 
         System.out.println("Té al·lèrgia? (S/N): ");
         Boolean alergia = sc.nextLine().equalsIgnoreCase("s");
-        System.out.println("Quina especialitat té: \n 1. Cardiologia \n 2. Traumatologia \n 3. Ginecologia \n 4. Altres \n");
-        int tipus = Integer.parseInt(sc.nextLine());
+        int tipus = llegirEnter(sc, "Quina especialitat té: \n 1. Cardiologia \n 2. Traumatologia \n 3. Ginecologia \n 4. Altres \n");
         switch (tipus) {
             case 1: //Cardiologia
-                System.out.println("Minuts transcorreguts des de l'inici dels símptomes: ");
-                int minuts = Integer.parseInt(sc.nextLine());
+                int minuts = llegirEnter(sc, "Minuts transcorreguts des de l'inici dels símptomes: ");
                 nouPacient = new Cardiologia(codi, nom, edat, alergia, minuts);
             break;
             
@@ -140,12 +180,140 @@ public class main{
         if (assignat) {
             System.out.println("El grau s'ha assignat correctament. \n" );
             Pacient p = sala.cercarPerCodi(codi);
-            System.out.println("El grau d'urgència del pacient " + codi + "és: " + p.getGrauUrgencia());
+            System.out.println("El grau d'urgència del pacient " + codi + " és: " + p.getGrauUrgencia());
         } else{
             System.out.println("Pacient amb el codi " + codi + " NO trobat");
         }
     }
     private static void incrementarGrauUrgTots(Scanner sc, LlistaPacients sala){
-        
+        if(sala.esBuida()){
+            System.out.println("La sala es buida, no podem incrementar. ");
+        }else{
+            Double punts = llegirDouble(sc, "Digues els punts que vols incrementar a tots els pacients:");
+            try{
+                sala.incrementarUrgenciaTots(punts);
+                System.out.println("Punts incrementats correctament. ");
+                
+            } catch(IllegalArgumentException e){
+                System.out.println(e.getMessage());
+            }
+        }
+
+    }
+
+    private static void treurePacientMesUrgent(LlistaPacients sala){
+        Pacient p = sala.treureMesUrgent();
+        if (p != null) {
+            System.out.println("Pacient eliminat de la sala correctament, dades del pacient: " + p);
+            GestioFitxers.guardarPacientAtesText(p, FITXER_ATESOS);
+        } else{
+            System.out.println("La sala és buida");
+        }
+
+    }
+    /**
+     * Carrega l'estat de la sala d'espera des del fitxer serialitzat.
+     * Si no es pot carregar, manté la sala actual sense modificar-la.
+     *
+     * @param salaActual Llista de pacients actual abans de carregar.
+     * @return La sala carregada del fitxer, o la sala actual si hi ha hagut un error.
+     */
+    private static LlistaPacients carregarSala(LlistaPacients salaActual){
+        LlistaPacients salaCarregada = GestioFitxers.carregarSalaSerialitzada(FITXER_SERIALITZAT);
+        if (salaCarregada != null){
+            return salaCarregada;
+        } else{ return salaActual;}
+    }
+    /**
+     * Carrega els pacients de prova des del fitxer de text i els afegeix a la sala d'espera.
+     *
+     * @param sala Llista de pacients de la sala d'espera.
+     */
+    private static void carregarPacientsFitxer(LlistaPacients sala) {
+        GestioFitxers.carregarPacientsText(sala, FITXER_TEXT);
+    }
+
+    /**
+     * Mostra per pantalla totes les dades de tots els pacients que hi ha actualment
+     * a la sala d'espera d'urgències.
+     *
+     * @param sala Llista de pacients de la sala d'espera.
+     */
+    private static void mostrarTotsElsPacients(LlistaPacients sala) {
+        if (sala.esBuida()) {
+            System.out.println("La sala d'espera és buida.");
+        } else {
+            Pacient[] pacients = sala.getPacients();
+            System.out.println("\n--- PACIENTS A LA SALA D'ESPERA (" + pacients.length + ") ---");
+            for (int i = 0; i < pacients.length; i++) {
+                System.out.println((i + 1) + ". " + pacients[i]);
+            }
+        }
+    }
+    
+        /**
+     * Mostra el submenú de consultes i executa la consulta triada per l'usuari
+     * sobre els pacients actuals de la sala d'espera.
+     *
+     * @param sc Scanner per llegir l'entrada de l'usuari.
+     * @param sala Llista de pacients de la sala d'espera.
+     */
+    private static void menuConsultes(Scanner sc, LlistaPacients sala) {
+        int opcio;
+        do {
+            System.out.println("\n--- CONSULTES ---");
+            System.out.println("1. Quants pacients hi ha d'una especialitat");
+            System.out.println("2. Grau d'urgència més alt d'una especialitat");
+            System.out.println("3. Quants pacients amb al·lèrgies hi ha a la sala");
+            System.out.println("4. Quantes dones hi ha amb diabetis gestacional");
+            System.out.println("5. Quants pacients de cardiologia amb més de X minuts de símptomes");
+            System.out.println("0. Tornar al menú principal");
+
+            opcio = llegirEnter(sc, "Tria una consulta: ");
+
+            switch (opcio) {
+                case 1:
+                    System.out.println("Introdueix l'especialitat (cardiologia, traumatologia, ginecologia, altres): ");
+                    String esp1 = sc.nextLine();
+                    int totalEsp = sala.comptarPerEspecialitat(esp1);
+                    System.out.println("Hi ha " + totalEsp + " pacients de " + esp1 + ".");
+                    break;
+
+                case 2:
+                    System.out.println("Introdueix l'especialitat (cardiologia, traumatologia, ginecologia, altres): ");
+                    String esp2 = sc.nextLine();
+                    double maxGrau = sala.grauUrgenciaMesAltEspecialitat(esp2);
+                    if (maxGrau == -1.0) {
+                        System.out.println("No hi ha cap pacient de l'especialitat " + esp2 + ".");
+                    } else {
+                        System.out.println("El grau d'urgència més alt de " + esp2 + " és: " + maxGrau);
+                    }
+                    break;
+
+                case 3:
+                    int ambAlergia = sala.comptarPacientsAmbAlergia();
+                    System.out.println("Hi ha " + ambAlergia + " pacients amb al·lèrgies a la sala.");
+                    break;
+
+                case 4:
+                    int diabetis = sala.comptarDonesDiabetisGestacional();
+                    System.out.println("Hi ha " + diabetis + " dones amb diabetis gestacional.");
+                    break;
+
+                case 5:
+                    int minuts = llegirEnter(sc, "A partir de quants minuts de símptomes vols buscar? ");
+                    int cardioMinuts = sala.comptarCardiologiaMesMinuts(minuts);
+                    System.out.println("Hi ha " + cardioMinuts + " pacients de cardiologia amb més de " + minuts + " minuts.");
+                    break;
+
+                case 0:
+                    System.out.println("Tornant al menú principal...");
+                    break;
+
+                default:
+                    System.out.println("Opció de consulta no vàlida.");
+                    break;
+            }
+        } while (opcio != 0);
     }
 }   

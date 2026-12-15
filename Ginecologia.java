@@ -29,7 +29,8 @@ public class Ginecologia extends Pacient{
      * Parteix del grau base (edat / 20.0) i suma 0.3 si és el primer fill
      * i 0.5 si té diabetis gestacional, sense superar el màxim de 5.0.
      */
-    public void assignarGrauUrgencia() {
+    @Override
+    public void GrauUrgencia() {
         double grau = edat / 20.0;
         if (primerfill) {
             grau += 0.3;
@@ -72,10 +73,13 @@ public class Ginecologia extends Pacient{
         c.grauUrgencia = this.grauUrgencia;
         return c;
     }
-
-
-
-
-
-
+    /**
+     * Retorna una cadena de text amb totes les dades del pacient de ginecologia.
+     *
+     * @return Informació del pacient en format String.
+     */
+    @Override
+    public String toString() {
+        return super.toString() + " | Especialitat: Ginecologia | Primer fill: " + primerfill + " | Diabetis gestacional: " + diabetisgest;
+    }
 }

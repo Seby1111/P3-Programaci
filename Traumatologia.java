@@ -40,6 +40,15 @@ public class Traumatologia extends Pacient {
         Traumatologia c = new Traumatologia(this.codi, this.nom, this.edat, this.alergia, this.zona);
         c.grauUrgencia = this.grauUrgencia;
         return c;
+    }
+    /**
+     * Retorna una cadena de text amb totes les dades del pacient de traumatologia.
+     *
+     * @return Informació del pacient en format String.
+     */
+    @Override
+    public String toString() {
+        return super.toString() + " | Especialitat: Traumatologia | Zona lesió: " + zona;
     }    
 
 }

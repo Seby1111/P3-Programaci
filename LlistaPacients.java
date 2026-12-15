@@ -292,4 +292,16 @@ public class LlistaPacients implements Serializable {
         }
         return comptador;
     }
+    public String toString(){
+        String resultat = "";
+        if (numElements == 0){
+            resultat = "La sala d'espera està buida";
+        }
+        else{
+            for (int i = 0; i < numElements; i++) {
+                resultat += llista[i].toString() + "\n";
+            }
+        }
+        return resultat;
+    }
 }

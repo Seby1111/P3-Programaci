@@ -1,4 +1,4 @@
-// Format: ESPECIALITAT;CODI;NOM;EDAT;ALERGIA;CAMPS_ESPECIFICS
+# Format: ESPECIALITAT;CODI;NOM;EDAT;ALERGIA;CAMPS_ESPECIFICS
 Ginecologia;P01;Laura Marti;30;false;false;true
 Traumatologia;P02;Joan Puig;66;true;Brac trencat
 Cardiologia;P03;Pere Soler;50;false;22
