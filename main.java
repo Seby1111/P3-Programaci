@@ -102,7 +102,7 @@ public class main{
      *
      * @param teclat Scanner per llegir l'entrada de l'usuari.
      * @param missatge Text que es mostra abans de llegir el valor.
-     * @return El número enter introduït per l'usuari.
+     * @return El número real (double) introduït per l'usuari.
      */
     private static double llegirDouble(Scanner teclat, String missatge){
         while(true){
@@ -173,6 +173,13 @@ public class main{
     
         
     }
+    /**
+     * Demana el codi d'un pacient per teclat, li calcula i assigna el grau d'urgència
+     * (cribratge) i mostra el resultat per pantalla.
+     *
+     * @param sc Scanner per llegir el codi del pacient.
+     * @param sala Llista de pacients de la sala d'espera.
+     */
     private static void asignarGrauUrgencia(Scanner sc, LlistaPacients sala){
         System.out.println("Quin és el codi del pacient? ");
         String codi = sc.nextLine();
@@ -185,6 +192,14 @@ public class main{
             System.out.println("Pacient amb el codi " + codi + " NO trobat");
         }
     }
+
+    /**
+     * Demana una quantitat de punts per teclat i incrementa el grau d'urgència
+     * de tots els pacients que hi ha a la sala d'espera.
+     *
+     * @param sc Scanner per llegir els punts a incrementar.
+     * @param sala Llista de pacients de la sala d'espera.
+     */
     private static void incrementarGrauUrgTots(Scanner sc, LlistaPacients sala){
         if(sala.esBuida()){
             System.out.println("La sala es buida, no podem incrementar. ");
@@ -201,6 +216,12 @@ public class main{
 
     }
 
+    /**
+     * Extreu el pacient més urgent de la sala d'espera, mostra les seves dades per pantalla
+     * i les guarda al fitxer de text de pacients atesos.
+     *
+     * @param sala Llista de pacients de la sala d'espera.
+     */
     private static void treurePacientMesUrgent(LlistaPacients sala){
         Pacient p = sala.treureMesUrgent();
         if (p != null) {

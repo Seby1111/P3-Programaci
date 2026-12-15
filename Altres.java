@@ -21,18 +21,39 @@ public class Altres extends Pacient {
         this.explicacio = explicacio;
     }
 
+    /**
+     * Retorna la breu explicació proporcionada pel pacient.
+     *
+     * @return Explicació dels símptomes del pacient.
+     */
     public String getExplicacio() {
         return explicacio;
     }
 
-
+    /**
+     * Modifica la breu explicació dels símptomes del pacient.
+     *
+     * @param explicacio Nova explicació dels símptomes.
+     */
     public void setExplicacio(String explicacio) {
         this.explicacio = explicacio;
     }
 
+    /**
+     * Retorna una cadena de text amb totes les dades del pacient de la categoria Altres.
+     *
+     * @return Informació del pacient en format String.
+     */
     public String toString() {
         return super.toString() + " | Especialitat: Altres | Explicació: " + explicacio;
     }
+
+    /**
+     * Crea i retorna una còpia exacta d'aquest pacient de la categoria Altres,
+     * incloent-hi el seu grau d'urgència actual.
+     *
+     * @return Una nova instància d'Altres amb les mateixes dades.
+     */
         public Pacient copia(){
         Altres c = new Altres(this.codi, this.nom, this.edat, this.alergia, this.explicacio);
         c.grauUrgencia = this.grauUrgencia;

@@ -127,6 +127,9 @@ public class GestioFitxers {
     /**
      * Mètode auxiliar privat que converteix una línia de text delimitada per ';'
      * en la subclasse de Pacient corresponent.
+     *
+     * @param linia Línia de text amb les dades del pacient separades per ';'.
+     * @return Instància del Pacient creat, o null si l'especialitat no és reconeguda.
      */
     private static Pacient parsejarLiniaPacient(String linia) {
         String[] dades = linia.split(";");

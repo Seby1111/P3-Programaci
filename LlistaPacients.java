@@ -71,7 +71,7 @@ public class LlistaPacients implements Serializable {
      * Cerca un pacient a la llista pel seu codi identificador.
      *
      * @param codi Codi identificador del pacient.
-     * @return True si s'ha trobat el pacient, False si no.
+     * @return El pacient trobat, o null si no existeix a la llista.
      */
     public Pacient cercarPerCodi(String codi) {
         int i = 0;
@@ -292,6 +292,12 @@ public class LlistaPacients implements Serializable {
         }
         return comptador;
     }
+    /**
+     * Retorna una representació en format text de tots els pacients que hi ha
+     * actualment a la sala d'espera.
+     *
+     * @return Cadena amb les dades de tots els pacients, o un avís si la sala és buida.
+     */
     public String toString(){
         String resultat = "";
         if (numElements == 0){
