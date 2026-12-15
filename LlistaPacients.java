@@ -48,6 +48,7 @@ public class LlistaPacients implements Serializable {
         return numElements >= CAPACITAT_MAXIMA;
     }
 
+
     /**
      * Afegeix un nou pacient a la sala d'espera.
      *
@@ -62,7 +63,7 @@ public class LlistaPacients implements Serializable {
         if (esPlena()) {
             throw new SalaPlenaExcep();
         }
-        llista[numElements] = p;
+        llista[numElements] = p.copia();
         numElements++;
     }
 

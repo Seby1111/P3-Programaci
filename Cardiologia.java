@@ -60,4 +60,9 @@ public class Cardiologia extends Pacient {
     public String toString() {
         return super.toString() + " | Especialitat: Cardiologia | Minuts símptomes: " + minutsSimptomes;
     }
+    public Pacient copia(){
+        Cardiologia c = new Cardiologia(this.codi, this.nom, this.edat, this.alergia, this.minutsSimptomes);
+        c.grauUrgencia = this.grauUrgencia;
+        return c;
+    }
 }

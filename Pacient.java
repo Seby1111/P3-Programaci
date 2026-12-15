@@ -16,6 +16,7 @@ public abstract class Pacient implements Serializable {
         this.alergia = alergia;
         this.grauUrgencia = 0.0;
     }
+    public abstract Pacient copia();
 
     public void GrauUrgencia() {
         double grau = edat / 20.0;

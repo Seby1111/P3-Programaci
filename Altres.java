@@ -33,4 +33,9 @@ public class Altres extends Pacient {
     public String toString() {
         return super.toString() + " | Especialitat: Altres | Explicació: " + explicacio;
     }
+        public Pacient copia(){
+        Altres c = new Altres(this.codi, this.nom, this.edat, this.alergia, this.explicacio);
+        c.grauUrgencia = this.grauUrgencia;
+        return c;
+    }
 }
