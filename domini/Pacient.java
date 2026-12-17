@@ -1,3 +1,5 @@
+package domini;
+
 import java.io.Serializable;
 
 /**
@@ -21,8 +23,12 @@ public abstract class Pacient implements Serializable {
      * @param nom Nom del pacient.
      * @param edat Edat del pacient.
      * @param alergia Indica si el pacient té al·lèrgia a algun medicament.
+     * @throws IllegalArgumentException Si l'edat és negativa.
      */
     public Pacient(String codi, String nom, int edat, boolean alergia) {
+        if (edat < 0) {
+            throw new IllegalArgumentException("L'edat no pot ser negativa.");
+        }
         this.codi = codi;
         this.nom = nom;
         this.edat = edat;
@@ -115,7 +121,7 @@ public abstract class Pacient implements Serializable {
     public String toString() {
         return "Codi: " + codi + " | Nom: " + nom + " | Edat: " + edat +
                 " | Al·lèrgia: " + alergia +
-                " | Grau Urgència: " + grauUrgencia;
+                " | Grau Urgència: " + String.format("%.2f", grauUrgencia);
     }
 
 }

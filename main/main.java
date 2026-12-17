@@ -1,3 +1,8 @@
+package main;
+
+import domini.*;
+import excepcions.SalaPlenaExcep;
+import fitxers.GestioFitxers;
 import java.util.Scanner;
 
 /**
@@ -97,6 +102,15 @@ public class main{
         }
 
     }
+    private static int llegirEnterNoNegatiu(Scanner teclat, String missatge){
+        while (true) {
+            int valor = llegirEnter(teclat, missatge);
+            if (valor >= 0) {
+                return valor;
+            }
+            System.out.println("Error: El valor no pot ser negatiu.");
+        }
+    }
     /**
      * Llegeix un número real per teclat controlant que el format sigui vàlid.
      *
@@ -125,19 +139,23 @@ public class main{
     private static void afegirNouPacient(Scanner sc, LlistaPacients sala){
         Pacient nouPacient = null;
         System.out.println("Codi: ");
-        String codi = sc.nextLine();
+        String codi = sc.nextLine().trim();
+        if (sala.cercarPerCodi(codi) != null) {
+            System.out.println("Error: Ja existeix un pacient amb el codi " + codi + ".");
+            return;
+        }
 
         System.out.println("Nom: ");
         String nom = sc.nextLine();
 
-        int edat = llegirEnter(sc, "Edat: ");
+        int edat = llegirEnterNoNegatiu(sc, "Edat: ");
 
         System.out.println("Té al·lèrgia? (S/N): ");
         Boolean alergia = sc.nextLine().equalsIgnoreCase("s");
         int tipus = llegirEnter(sc, "Quina especialitat té: \n 1. Cardiologia \n 2. Traumatologia \n 3. Ginecologia \n 4. Altres \n");
         switch (tipus) {
             case 1: //Cardiologia
-                int minuts = llegirEnter(sc, "Minuts transcorreguts des de l'inici dels símptomes: ");
+                int minuts = llegirEnterNoNegatiu(sc, "Minuts transcorreguts des de l'inici dels símptomes: ");
                 nouPacient = new Cardiologia(codi, nom, edat, alergia, minuts);
             break;
             
@@ -166,7 +184,7 @@ public class main{
                 try{
                     sala.afegirPacient(nouPacient);
                     System.out.println("Pacient afegit correctament");
-                } catch(SalaPlenaExcep e){
+                } catch(SalaPlenaExcep | IllegalArgumentException e){
                     System.out.println(e.getMessage());
                 }
                 
@@ -187,7 +205,7 @@ public class main{
         if (assignat) {
             System.out.println("El grau s'ha assignat correctament. \n" );
             Pacient p = sala.cercarPerCodi(codi);
-            System.out.println("El grau d'urgència del pacient " + codi + " és: " + p.getGrauUrgencia());
+            System.out.println("El grau d'urgència del pacient " + codi + " és: " + String.format("%.2f", p.getGrauUrgencia()));
         } else{
             System.out.println("Pacient amb el codi " + codi + " NO trobat");
         }
@@ -307,7 +325,7 @@ public class main{
                     if (maxGrau == -1.0) {
                         System.out.println("No hi ha cap pacient de l'especialitat " + esp2 + ".");
                     } else {
-                        System.out.println("El grau d'urgència més alt de " + esp2 + " és: " + maxGrau);
+                        System.out.println("El grau d'urgència més alt de " + esp2 + " és: " + String.format("%.2f", maxGrau));
                     }
                     break;
 
@@ -322,7 +340,7 @@ public class main{
                     break;
 
                 case 5:
-                    int minuts = llegirEnter(sc, "A partir de quants minuts de símptomes vols buscar? ");
+                    int minuts = llegirEnterNoNegatiu(sc, "A partir de quants minuts de símptomes vols buscar? ");
                     int cardioMinuts = sala.comptarCardiologiaMesMinuts(minuts);
                     System.out.println("Hi ha " + cardioMinuts + " pacients de cardiologia amb més de " + minuts + " minuts.");
                     break;

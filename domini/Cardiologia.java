@@ -1,3 +1,5 @@
+package domini;
+
 /**
  * Classe que representa un pacient de l'especialitat de Cardiologia.
  * Emmagatzema els minuts transcorreguts des de l'inici dels símptomes.
@@ -18,6 +20,9 @@ public class Cardiologia extends Pacient {
      */
     public Cardiologia(String codi, String nom, int edat, boolean alergia, int minutsSimptomes) {
         super(codi, nom, edat, alergia);
+        if (minutsSimptomes < 0) {
+            throw new IllegalArgumentException("Els minuts de símptomes no poden ser negatius.");
+        }
         this.minutsSimptomes = minutsSimptomes;
     }
 
@@ -48,6 +53,9 @@ public class Cardiologia extends Pacient {
      * @param minutsSimptomes Nous minuts transcorreguts.
      */
     public void setMinutsSimptomes(int minutsSimptomes) {
+        if (minutsSimptomes < 0) {
+            throw new IllegalArgumentException("Els minuts de símptomes no poden ser negatius.");
+        }
         this.minutsSimptomes = minutsSimptomes;
     }
 

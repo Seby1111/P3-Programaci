@@ -1,8 +1,10 @@
+package excepcions;
+
 /**
  * Excepció pròpia verificada que es llança quan s'intenta afegir un pacient
  * a la sala d'espera d'urgències i aquesta ja té els 30 pacients màxims.
  * 
- * @author Alumne
+ * @author Aleix González Pérez, Alejandro Vega
  */
 public class SalaPlenaExcep extends Exception {
     private static final long serialVersionUID = 1L;

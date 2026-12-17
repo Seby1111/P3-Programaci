@@ -1,3 +1,5 @@
+package domini;
+
 /**
  * Classe que representa un pacient de l'especialitat de Ginecologia (dones de part).
  * Emmagatzema si és el primer fill i si la pacient té diabetis gestacional.
@@ -31,17 +33,15 @@ public class Ginecologia extends Pacient{
      */
     @Override
     public void GrauUrgencia() {
-        double grau = edat / 20.0;
+        super.GrauUrgencia();
+        double extra = 0.0;
         if (primerfill) {
-            grau += 0.3;
+            extra += 0.3;
         }
         if (diabetisgest) {
-            grau += 0.5;
+            extra += 0.5;
         }
-        if (grau > 5.0) {
-            grau = 5.0;
-        }
-        this.grauUrgencia = grau;
+        incrementarUrgencia(extra);
     }
 
     /**

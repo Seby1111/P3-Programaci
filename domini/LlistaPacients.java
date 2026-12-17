@@ -1,3 +1,6 @@
+package domini;
+
+import excepcions.SalaPlenaExcep;
 import java.io.Serializable;
 
 /**
@@ -54,11 +57,14 @@ public class LlistaPacients implements Serializable {
      *
      * @param p Pacient a afegir.
      * @throws SalaPlenaExcep Si la sala ja té 30 pacients.
-     * @throws IllegalArgumentException Si el pacient és null.
+     * @throws IllegalArgumentException Si el pacient és null o el seu codi ja existeix.
      */
     public void afegirPacient(Pacient p) throws SalaPlenaExcep {
         if (p == null) {
             throw new IllegalArgumentException("El pacient no pot ser null.");
+        }
+        if (cercarPerCodi(p.getCodi()) != null) {
+            throw new IllegalArgumentException("Ja existeix un pacient amb el codi " + p.getCodi() + ".");
         }
         if (esPlena()) {
             throw new SalaPlenaExcep();

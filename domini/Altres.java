@@ -1,3 +1,5 @@
+package domini;
+
 /**
  * Classe que representa un pacient de la categoria Altres.
  * Emmagatzema una breu explicació donada pel pacient.

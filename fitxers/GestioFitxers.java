@@ -1,3 +1,7 @@
+package fitxers;
+
+import domini.*;
+import excepcions.SalaPlenaExcep;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.FileInputStream;
@@ -14,7 +18,7 @@ import java.io.ObjectOutputStream;
  * fitxers de text (càrrega de proves i registre d'altes) i fitxers binaris
  * serialitzats (estat complet de la sala d'urgències).
  * 
- * @author Alumne
+ * @author Aleix González Pérez, Alejandro Vega
  */
 public class GestioFitxers {
 
@@ -105,12 +109,16 @@ public class GestioFitxers {
                         if (p != null) {
                             sala.afegirPacient(p);
                             carregats++;
+                        } else {
+                            System.out.println("Avís: Especialitat desconeguda ignorada: " + linia);
                         }
                     } catch (SalaPlenaExcep e) {
                         System.out.println("Avís: " + e.getMessage() + " S'atura la càrrega del fitxer.");
                         break;
                     } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
                         System.out.println("Línia amb format incorrecte ignorada: " + linia);
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Avís: Pacient ignorat (" + e.getMessage() + "): " + linia);
                     }
                 }
                 linia = br.readLine();

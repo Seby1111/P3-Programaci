@@ -1,3 +1,5 @@
+package domini;
+
 /**
  * Classe que representa un pacient de l'especialitat de Traumatologia.
  * Emmagatzema la zona del cos on el pacient té la lesió.
